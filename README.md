@@ -9,7 +9,7 @@ A learn-by-doing project by Rebecca (U of T RC): backtesting Value-at-Risk (VaR)
 - Exponentially Weighted Moving Average, EWMA (lambda = 0.94)
 - Generalized Autoregressive Conditional Heteroskedasticity, GARCH(1,1)
 
-## Backtests (in progress)
+## Backtests
 
 - Kupiec proportion-of-failures test
 - Christoffersen independence test 
@@ -26,8 +26,8 @@ A learn-by-doing project by Rebecca (U of T RC): backtesting Value-at-Risk (VaR)
 - Week 1 (done): data warehouse and data-quality checks
 - Week 2 (done): SQL analytics views - log returns, rolling volatility, historical-simulation VaR
 - Week 3 (done): Python VaR engines - parametric normal and Student-t, EWMA, GARCH
-- Week 4 (in progress): backtests - Kupiec and Christoffersen; Basel traffic light planned
-- Week 5 (planned): crisis case studies - 2008, 2020, 2022
+- Week 4 (done): backtests - Kupiec and Christoffersen; Basel traffic light done
+- Week 5 (done): crisis case studies - 2008, 2020, 2022
 - Week 6 (planned): validation-style verdict report
 
 ## How could this project be reused
