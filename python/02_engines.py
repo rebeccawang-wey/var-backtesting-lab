@@ -16,6 +16,8 @@ Z95 = norm.ppf(0.05)
 NU = 5
 LAM = 0.94
 T95 = student_t.ppf(0.05, NU)
+ES_NORM = norm.pdf(Z95) / 0.05
+ES_T = student_t.pdf(T95, NU) / 0.05 * (NU + T95 ** 2) / (NU - 1)
 
 
 def garch_vol_series(r, window = 250, refit_every=252):
@@ -53,16 +55,21 @@ for iid, g in rets.groupby("instrument_id"):
     var_t = -(mu + T95 * sigma)
     var_ewma = -(Z95 * ewma_vol)
     var_garch = -(Z95 * garch_vol)
+    es_norm = -(mu - ES_NORM * sigma)
+    es_hs = r.rolling(WINDOW).apply(lambda w: -w[w < w.quantile(0.05)].mean())
+    es_t = -(mu - ES_T * sigma)
+    es_ewma = ES_NORM * ewma_vol
+    es_garch = ES_NORM * garch_vol
     frames.append(pd.DataFrame({"instrument_id": iid, "date": g["date"],
-                                "model": "param_normal", "var95": var_norm}))
+                                "model": "param_normal", "var95": var_norm, "es95": es_norm}))
     frames.append(pd.DataFrame({"instrument_id": iid, "date": g["date"],
-                                "model": "hs_pandas", "var95": var_hs}))
+                                "model": "hs_pandas", "var95": var_hs, "es95": es_hs}))
     frames.append(pd.DataFrame({"instrument_id": iid, "date": g["date"],
-                                "model": "param_t", "var95": var_t}))
+                                "model": "param_t", "var95": var_t, "es95": es_t}))
     frames.append(pd.DataFrame({"instrument_id": iid, "date": g["date"],
-                                "model": "ewma", "var95": var_ewma}))
+                                "model": "ewma", "var95": var_ewma, "es95": es_ewma}))
     frames.append(pd.DataFrame({"instrument_id": iid, "date": g["date"],
-                                "model": "garch", "var95": var_garch}))
+                                "model": "garch", "var95": var_garch, "es95": es_garch}))
 
 forecasts = pd.concat(frames, ignore_index = True)
 forecasts["date"] = forecasts["date"].dt.date
